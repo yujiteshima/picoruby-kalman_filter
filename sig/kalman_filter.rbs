@@ -1,0 +1,45 @@
+class KalmanFilter
+  @r: Float
+  @q00: Float
+  @q01: Float
+  @q11: Float
+  @p00: Float
+  @p01: Float
+  @p11: Float
+  @k0: Float
+  @k1: Float
+
+  attr_reader position: Float?
+  attr_reader velocity: Float
+  attr_reader dt: Float
+
+  def initialize: (dt: Float | Integer, measurement_sd: Float | Integer, accel_sd: Float | Integer) -> void
+  def reset: () -> self
+  def tracking?: () -> bool
+  def update: (Float | Integer z) -> Float
+  def predict: () -> Float?
+  def position_sd: () -> Float
+  def velocity_sd: () -> Float
+  def alpha: () -> Float
+  def beta: () -> Float
+  def time_to: (Float | Integer target) -> Float?
+
+  private def advance: () -> void
+end
+
+class AlphaBetaFilter
+  @beta_dt: Float
+
+  attr_reader position: Float?
+  attr_reader velocity: Float
+  attr_reader alpha: Float
+  attr_reader beta: Float
+  attr_reader dt: Float
+
+  def self.from_noise: (dt: Float | Integer, measurement_sd: Float | Integer, accel_sd: Float | Integer) -> AlphaBetaFilter
+  def initialize: (dt: Float | Integer, alpha: Float | Integer, beta: Float | Integer) -> void
+  def reset: () -> self
+  def tracking?: () -> bool
+  def update: (Float | Integer z) -> Float
+  def predict: () -> Float?
+end
