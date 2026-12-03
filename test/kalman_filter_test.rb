@@ -79,6 +79,19 @@ class KalmanFilterTest < Picotest::Test
     assert_in_delta 0.0, kf.time_to(kf.position), 1e-12
   end
 
+  # Seen on a real TSD20: a book standing still gave "arrives in
+  # 56455347800809 s". At rest the answer is nil, whichever way the last
+  # millimetre of noise happened to lean.
+  def test_time_to_is_nil_at_rest
+    kf = KalmanFilter.new(dt: DT, measurement_sd: 1.0, accel_sd: 3000.0)
+    readings = [396, 397, 397, 396, 397, 397, 397, 395, 396, 397]
+    400.times do |i|
+      kf.update(readings[i % readings.size])
+      assert_nil kf.time_to(0)
+      assert_nil kf.time_to(1000)
+    end
+  end
+
   def test_reset
     kf = KalmanFilter.new(dt: DT, measurement_sd: SD, accel_sd: ACCEL)
     kf.update(1.0)

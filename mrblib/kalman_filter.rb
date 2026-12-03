@@ -119,13 +119,18 @@ class KalmanFilter
 
   # Seconds until the track reaches target at the present velocity, or nil
   # if it is not heading there (or not tracking yet).
+  #
+  # A velocity the filter cannot tell from zero counts as not heading
+  # anywhere: a target at rest still reads a fraction of a mm/s either way,
+  # and dividing by that gives an arrival time of millions of seconds.
+  # "Cannot tell" is one standard deviation, #velocity_sd.
   def time_to(target)
     pos = @position
     return nil if pos.nil?
     v = @velocity
     d = target - pos
     return 0.0 if d == 0
-    return nil if v == 0 || (d > 0) != (v > 0)
+    return nil if v * v <= @p11 || (d > 0) != (v > 0)
     d / v
   end
 

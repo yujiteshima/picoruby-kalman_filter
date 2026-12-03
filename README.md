@@ -59,7 +59,7 @@ ab = AlphaBetaFilter.new(dt: 0.005, alpha: 0.17, beta: 0.015)
 | `#position`, `#velocity` | yes | yes |
 | `#position_sd`, `#velocity_sd` | yes | — |
 | `#alpha`, `#beta` | gains of the last update | the fixed gains |
-| `#time_to(target)` | seconds, or `nil` if not heading there | — |
+| `#time_to(target)` | seconds, or `nil` if not heading there or the velocity is within one `#velocity_sd` of zero | — |
 | `#tracking?`, `#reset` | yes | yes |
 
 ## What it buys
